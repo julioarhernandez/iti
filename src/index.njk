@@ -679,34 +679,37 @@ menu: home
                         </div>
                         <div class="gdlr-core-pbf-element">
                             <div class="gdlr-core-course-search-item gdlr-core-item-pdb gdlr-core-item-pdlr">
-                                    <form class="gdlr-core-course-form clearfix" action="https://formsubmit.co/mirialis.barrios@iti.edu" method="POST">
+                                    <form id="home-contact-form" class="gdlr-core-course-form clearfix" action="https://api.hsforms.com/submissions/v3/integration/submit/6723647/2dae048c-df86-4f0c-a4d5-f051b5d9bd66" method="POST">
                                     <input type="text" name="_honey" style="display:none">
                                     <div class=" gdlr-core-course-column gdlr-core-column-30 gdlr-core-column-first">
                                         <div class="gdlr-core-course-search-field gdlr-core-course-field-keywords">
-                                            <input type="text" placeholder="Name" name="name" value="" required="required" />
+                                            <input type="text" placeholder="Name" aria-label="Name" autocomplete="name" name="name" value="" required="required" />
                                         </div>
                                     </div>
                                     <div class=" gdlr-core-course-column gdlr-core-column-30">
                                         <div class="gdlr-core-course-search-field gdlr-core-course-field-course-id">
-                                            <input id="email" type="email" name="email" placeholder="Email" size="40" class="input1" aria-required="true" aria-invalid="false" required="required" />
+                                            <input id="email" type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email" size="40" class="input1" aria-required="true" aria-invalid="false" required="required" />
                                         </div>
                                     </div>
                                     <div class=" gdlr-core-course-column gdlr-core-column-30">
                                         <div class="gdlr-core-course-search-field gdlr-core-course-field-course-id">
-                                            <input id="phone" type="tel" pattern="^[0-9-+\s()]*$" name="phone" placeholder="Phone" size="40" class="input1" aria-required="true" aria-invalid="false" required="required">
+                                            <input id="phone" type="tel" pattern="[0-9\-+\s\(\)]*" name="phone" placeholder="Phone" aria-label="Phone" autocomplete="tel" size="40" class="input1" aria-required="true" aria-invalid="false" required="required">
 
                                         </div>
                                     </div>
                                     <div class=" gdlr-core-course-column gdlr-core-column-30">
                                         <div class="gdlr-core-course-search-field gdlr-core-course-field-course-id">
-                                            <input type="text" placeholder="Message" name="Message" value="" />
+                                            <input type="text" placeholder="Message" aria-label="Message" name="Message" value="" />
                                         </div>
                                     </div>
                        
                                     <div class="gdlr-core-course-form-submit gdlr-core-course-column gdlr-core-column-first gdlr-core-center-align">
-                                        <input class="gdlr-core-full-size" type="submit" value="Contact us" />
+                                        <input class="gdlr-core-full-size" type="submit" value="Contact us" disabled />
                                     </div>
+                                    <p id="home-contact-status" role="status" aria-live="polite" style="clear: both; color: #fff;" hidden></p>
+                                    <noscript><p style="clear: both; color: #fff;">Please enable JavaScript to send this form, or email mirialis.barrios@iti.edu.</p></noscript>
                                 </form>
+                                <script src="/assets/js/home-contact.js" defer></script>
                             </div>
                         </div>
                     </div>
