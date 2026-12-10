@@ -73,6 +73,22 @@
                 return;
             }
             form.reset();
+            if (admissionForm) {
+                var redirect = function () { window.location.replace('/thank-you/'); };
+                if (typeof window.gtag === 'function') {
+                    var fallback = setTimeout(redirect, 2000);
+                    window.gtag('event', 'conversion', {
+                        send_to: 'AW-974837632/xdevCP3R1c0cEICv69AD',
+                        event_callback: function () {
+                            clearTimeout(fallback);
+                            redirect();
+                        },
+                        event_timeout: 2000
+                    });
+                } else {
+                    redirect();
+                }
+            }
             showStatus('Thank you! Your message has been sent. We will be in touch soon.');
         } catch (error) {
             showStatus('We could not confirm your submission. Please check your connection and try again, or email mirialis.barrios@iti.edu.');
