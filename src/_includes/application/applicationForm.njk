@@ -1,17 +1,16 @@
-<form class="quform" action="https://formsubmit.co/mirialis.barrios@iti.edu" method="POST">
+<form id="admission-contact-form" class="quform" action="https://api.hsforms.com/submissions/v3/integration/submit/6723647/2dae048c-df86-4f0c-a4d5-f051b5d9bd66" method="POST">
     <input type="text" name="_honey" style="display:none">
-    <input type="hidden" name="_next" value="https://iti.edu/thank-you/">
     <div class="quform-element">
         <p>Academic Program <br>
             <span class="wpcf7-form-control-wrap your-name">
                 <select name="programs"
                         required="required">
                         <option value="">- Select Program - </option>
-                        <option value="patient-care">Patient Care Technician</option>
-                        <option value="home-health">Home Health Aide</option>
-                        <option value="computer-business">Computer Business Applications</option>
-                        <option value="master-automotive-technician">Master Automotive Technician</option>
-                        <option value="refrigeration">HVAC Technician</option>
+                        <option value="patient-care" data-hubspot="PCT">Patient Care Technician</option>
+                        <option value="home-health" data-hubspot="HHA">Home Health Aide</option>
+                        <option value="computer-business" data-hubspot="CBA">Computer Business Applications</option>
+                        <option value="master-automotive-technician" data-hubspot="MAT">Master Automotive Technician</option>
+                        <option value="refrigeration" data-hubspot="HVAC">HVAC Technician</option>
                       </select>
             </span>
         </p>
@@ -45,7 +44,7 @@
         <p>Phone*
             <br>
             <span class="wpcf7-form-control-wrap your-email">
-                <input id="phone" type="tel" pattern="^[0-9-+\s()]*$" name="phone" size="40" class="input1" aria-required="true" aria-invalid="false" required="required">
+                <input id="phone" type="tel" placeholder="+1 (305) 555-0123" name="phone" size="40" class="input1" aria-required="true" aria-invalid="false" required="required">
             </span>
         </p>
     </div>
@@ -53,42 +52,12 @@
         <!-- Begin Submit button -->
     <div class="quform-submit">
         <div class="quform-submit-inner">
-            <button type="submit" class="submit-button"><span>Submit</span> </button>
+            <button type="submit" class="submit-button" disabled><span>Submit</span> </button>
         </div>
         <div class="quform-loading-wrap"><span class="quform-loading"></span></div>
     </div>
     </p>
+    <p id="admission-contact-status" role="status" aria-live="polite" hidden></p>
+    <noscript>Please enable JavaScript to submit your application inquiry, or email mirialis.barrios@iti.edu.</noscript>
 </form>
-<script>
-    (function () {
-        var form = document.querySelector('form.quform');
-        if (!form) return;
-
-        form.addEventListener('submit', function (e) {
-            if (!form.checkValidity()) {
-                form.reportValidity();
-                return;
-            }
-
-            e.preventDefault();
-
-            var sent = false;
-            var proceed = function () {
-                if (sent) return;
-                sent = true;
-                form.submit();
-            };
-
-            if (typeof gtag === 'function') {
-                gtag('event', 'conversion', {
-                    'send_to': 'AW-974837632/xdevCP3R1c0cEICv69AD',
-                    'event_callback': proceed,
-                    'event_timeout': 2000
-                });
-                setTimeout(proceed, 2000);
-            } else {
-                proceed();
-            }
-        });
-    })();
-</script>
+<script src="/assets/js/home-contact.js" defer></script>
