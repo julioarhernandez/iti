@@ -1,11 +1,12 @@
 (function () {
     'use strict';
 
-    var form = document.getElementById('home-contact-form');
+    var admissionForm = document.getElementById('admission-contact-form');
+    var form = admissionForm || document.getElementById('home-contact-form');
     if (!form) return;
 
     var button = form.querySelector('[type="submit"]');
-    var status = document.getElementById('home-contact-status');
+    var status = document.getElementById(admissionForm ? 'admission-contact-status' : 'home-contact-status');
     var pending = false;
 
     function showStatus(message) {
@@ -29,12 +30,15 @@
         // Keep the existing single name input: first word + remaining name.
         var names = name.split(/\s+/);
         var values = {
-            firstname: names.shift(),
-            lastname: names.join(' '),
+            firstname: admissionForm ? name : names.shift(),
+            lastname: admissionForm ? data.get('last-name').trim() : names.join(' '),
             email: data.get('email').trim(),
             phone: data.get('phone').trim(),
-            message: data.get('Message').trim()
+            message: (data.get('Message') || '').trim()
         };
+        if (admissionForm) {
+            values.meta_program = form.elements.programs.selectedOptions[0].dataset.hubspot;
+        }
         var payload = {
             fields: Object.keys(values).filter(function (key) {
                 return values[key] !== '';
