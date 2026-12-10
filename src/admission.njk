@@ -97,6 +97,13 @@ menu: admission
                                                     <div role="form" class="wpcf7" id="wpcf7-f1979-p1977-o1" lang="en-US" dir="ltr">
                                                         <div class="screen-reader-response"></div>
                                                         {% include "application/applicationForm.njk" %}
+                                                        <script>
+                                                            const requestedProgram = new URLSearchParams(location.search).get('program');
+                                                            const programSelect = document.querySelector('#wpcf7-f1979-p1977-o1 select[name="programs"]');
+                                                            if (requestedProgram && Array.from(programSelect.options).some(option => option.value === requestedProgram)) {
+                                                                programSelect.value = requestedProgram;
+                                                            }
+                                                        </script>
                                                     </div>
                                                 </div>
                                             </div>
